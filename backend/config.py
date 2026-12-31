@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Runtime settings read from environment variables."""
 
 from __future__ import annotations
@@ -7,7 +8,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-DATA_DIR = Path(os.environ.get("MAIJONG_DATA_DIR", "data"))
+DATA_DIR = Path(os.environ.get("TW16_DATA_DIR", "data"))
 
 
 # Local development: the page may be opened as localhost, 127.0.0.1 or the machine's LAN
@@ -22,7 +23,7 @@ def _csv(value: str) -> list[str]:
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = f"sqlite:///{DATA_DIR / 'maijong.db'}"
+    database_url: str = f"sqlite:///{DATA_DIR / 'tw16.db'}"
     secret_key: str = "dev-only-secret-key-change-me-in-production"
     redis_url: str | None = None
     cors_origins: list[str] = field(default_factory=lambda: ["http://localhost:3000"])

@@ -1,6 +1,7 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { authToken, tutor } from "./api";
 
-const KEY = "maijong.lessons";
+const KEY = "tw16.lessons";
 
 export function completedLessons(): Set<string> {
   try {
@@ -40,7 +41,7 @@ export function markLessonDone(id: string, score: number) {
   if (authToken()) tutor.setProgress(id, "COMPLETED", score).catch(() => undefined);
 }
 
-const QUIZ_KEY = "maijong.quizRate";
+const QUIZ_KEY = "tw16.quizRate";
 
 export function quizRate(): number {
   try {

@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import { PageShell } from "@/components/Game/PageShell";
@@ -31,7 +32,7 @@ export default function AgentsPage() {
   return (
     <PageShell icon={<GameIcon icon={Bot} tone="cyan" size={60} />} title={t("社群 AI")}>
       <p className="mt-3 max-w-2xl text-mist">
-        {t("用 pip install maijong-sdk 寫好代理程式後，執行 maijong pack 產生 submission.zip 再上傳。平台會在隔離環境跑 10 手測試，通過後以 rating 1500 加入競技場。")}
+        {t("用 pip install tw16-mahjong-sdk 寫好代理程式後，執行 tw16 pack 產生 submission.zip 再上傳。平台會在隔離環境跑 10 手測試，通過後以 rating 1500 加入競技場。")}
       </p>
 
       <section className="mt-8">

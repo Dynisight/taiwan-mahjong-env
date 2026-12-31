@@ -1,8 +1,9 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { GameIcon } from "@/components/Game/GameIcon";
 import { WifiOff } from "lucide-react";
 import { OfflineBody } from "./OfflineBody";
 
-export const metadata = { title: "離線中 · 麥醬 mAIjong" };
+export const metadata = { title: "離線中 · TW16 麻將" };
 
 export default function OfflinePage() {
   return (

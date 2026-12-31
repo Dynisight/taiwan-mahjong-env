@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Prometheus metrics endpoint and optional Sentry setup (SPEC 12)."""
 
 from __future__ import annotations
@@ -16,31 +17,31 @@ def _value(text: str, name: str) -> float:
 
 
 def _hands(text: str) -> float:
-    pattern = r'^maijong_hands_total\{kind="\w+"\} (\S+)$'
+    pattern = r'^tw16_hands_total\{kind="\w+"\} (\S+)$'
     return sum(float(v) for v in re.findall(pattern, text, re.M))
 
 
 def test_metrics_count_hands_matches_and_sockets(client):
     before = client.get("/metrics")
     assert before.status_code == 200 and before.headers["content-type"].startswith("text/plain")
-    assert "# TYPE maijong_hands_total counter" in before.text
+    assert "# TYPE tw16_hands_total counter" in before.text
     token, _ = register(client)
     room = create(client, [None, 1, 1, 1], token)
     j = client.post(f"/api/v1/rooms/{room['room_id']}/join", json={}, headers=auth(token)).json()
     with client.websocket_connect(f"/ws/game/{room['room_id']}?token={j['ws_token']}") as ws:
         ws.receive_json()
         during = client.get("/metrics").text
-        ws_before = _value(before.text, "maijong_ws_connections")
-        assert _value(during, "maijong_ws_connections") == ws_before + 1
-        assert _value(during, 'maijong_rooms{state="all"}') >= 1
+        ws_before = _value(before.text, "tw16_ws_connections")
+        assert _value(during, "tw16_ws_connections") == ws_before + 1
+        assert _value(during, 'tw16_rooms{state="all"}') >= 1
         client.post(f"/api/v1/rooms/{room['room_id']}/start", headers=auth(token))
         play_until_game_end(ws, j["seat"], [])
     after = client.get("/metrics").text
     assert _hands(after) >= _hands(before.text) + 4
-    matches_before = _value(before.text, "maijong_matches_total")
-    assert _value(after, "maijong_matches_total") == matches_before + 1
-    assert _value(after, "maijong_ws_connections") == _value(before.text, "maijong_ws_connections")
-    assert "maijong_celery_queue_depth" not in after  # no Redis broker configured
+    matches_before = _value(before.text, "tw16_matches_total")
+    assert _value(after, "tw16_matches_total") == matches_before + 1
+    assert _value(after, "tw16_ws_connections") == _value(before.text, "tw16_ws_connections")
+    assert "tw16_celery_queue_depth" not in after  # no Redis broker configured
 
 
 def test_metrics_token(client, monkeypatch):

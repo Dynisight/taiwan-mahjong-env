@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 from collections import Counter
 
 from ai.agents import RandomAgent, RuleAgent, create_agent
@@ -30,27 +31,8 @@ def test_levels():
     assert isinstance(create_agent(3), RuleAgent) and create_agent(3).temperature == 1.5
 
 
-def test_vote_agent_takes_the_majority_and_breaks_ties_by_order():
-    from ai.agents.vote_agent import VoteAgent
-    from engine.actions import Action, ActionType
-
-    class Fixed:
-        def __init__(self, a):
-            self.a = a
-
-        def act(self, state, seat, legal):
-            return self.a
-
-    x, y, z = (Action(ActionType.DISCARD, t) for t in (1, 2, 3))
-    v = VoteAgent([])
-    v.members = [Fixed(x), Fixed(y), Fixed(y)]
-    assert v.act(None, 0, [x, y]) == y
-    v.members = [Fixed(z), Fixed(x), Fixed(y)]
-    assert v.act(None, 0, [x, y, z]) == z  # a three-way tie goes to the first member
-
-
 def test_batch_workers_are_spawned_not_forked(monkeypatch):
-    """The lab runs batches from a web-server thread; forked workers of a threaded process
+    """Batches may run from a web-server thread; forked workers of a threaded process
     can hang on an inherited lock (it did on Linux), so the pool must spawn."""
     import ai.simulate as sim
 

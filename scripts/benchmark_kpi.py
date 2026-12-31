@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Measure the launch KPIs from SPEC 1.2 that have a hard number.
 
 - Broadcast latency: an in-process server plays full matches (bot delay 0) while one seat
@@ -41,7 +42,7 @@ def summary(name: str, ms: list[float], target: float | None = None) -> str:
 
 
 def broadcast_latency(matches: int) -> tuple[list[float], list[float]]:
-    tmp = Path(tempfile.mkdtemp(prefix="maijong-bench-"))
+    tmp = Path(tempfile.mkdtemp(prefix="tw16-bench-"))
     os.environ.update({
         "DATABASE_URL": f"sqlite:///{tmp / 'bench.db'}", "REPLAY_DIR": str(tmp / "replays"),
         "SECRET_KEY": "benchmark-secret-key-that-is-long-enough",

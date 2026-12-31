@@ -1,9 +1,10 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 /** Table helpers the player switches on: automatic moves and speech bubbles. */
 import { create } from "zustand";
 import type { AutoFlags } from "@/lib/autoPlay";
 
-const WIN_KEY = "maijong.autoWin";
-const MUTE_KEY = "maijong.muteBubbles";
+const WIN_KEY = "tw16.autoWin";
+const MUTE_KEY = "tw16.muteBubbles";
 
 const save = (key: string, on: boolean) => {
   try {

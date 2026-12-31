@@ -1,8 +1,9 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Room state in Redis (SPEC P2-3): snapshots for crash recovery and pub/sub fan-out.
 
 Without REDIS_URL a NullStore keeps the original single-process, in-memory behaviour.
 
-Keys (prefix `maijong:`):
+Keys (prefix `tw16:`):
   room:{id}        JSON snapshot: config, seats, match, hand seed and the hand's actions
   room:{id}:view   latest spectator view (STATE_UPDATE payload without concealed tiles)
   room:{id}:events pub/sub channel carrying every spectator-visible message
@@ -20,8 +21,8 @@ import logging
 from collections.abc import AsyncIterator
 from typing import Any, Protocol
 
-log = logging.getLogger("maijong.store")
-PREFIX = "maijong:"
+log = logging.getLogger("tw16.store")
+PREFIX = "tw16:"
 SNAPSHOT_TTL = 24 * 3600  # an idle room disappears after a day
 
 

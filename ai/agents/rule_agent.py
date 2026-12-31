@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Rule-based agent: minimise shanten, maximise effective tiles, avoid dangerous tiles.
 
 Each candidate action gets a score; the action is sampled from softmax(score / T),
@@ -42,8 +43,7 @@ def _best_discard_shanten(counts: list[int], n_melds: int) -> int:
 
 @dataclass(frozen=True)
 class RuleParams:
-    """Every number the rule agent decides with; the defaults are the original agent.
-    `ai.training.tune` searches these against a mixed pool of opponents."""
+    """Every number the rule agent decides with; the defaults are the original agent."""
 
     w_shanten: float = 10.0  # per step of shanten after the discard
     w_live: float = 0.1  # per unseen copy of the tiles that would improve the hand
@@ -74,15 +74,6 @@ class RuleParams:
     threat_melds: int = 0  # this many melds marks an opponent as a threat
     threat_turn: int = 0  # ... or this many discards
     threat_scale: float = 0.5  # fold weight against such a threat, relative to a declared one
-    # learned danger (ai.danger_model): replaces the hand-made danger and applies on every
-    # discard, weighted by how far our own hand is from ready
-    danger_model: str = ""
-    dm_ready: float = 10.0
-    dm_one: float = 25.0
-    dm_far: float = 60.0
-    dm_always: bool = True  # False: keep the usual fold triggers, use the model only then
-    dm_scale: float = 2.0  # model probability → hand-made danger range when dm_always is off
-
 
 class RuleAgent:
     name = "rule"
@@ -119,16 +110,6 @@ class RuleAgent:
             flush_suit = self._flush_suit(state, seat, counts)
             toitoi = self._toitoi(state, seat, counts)
             value_tiles = {31, 32, 33, 27 + state.seat_wind(seat), 27 + state.round_wind}
-            probs = None
-            if P.danger_model and (P.dm_always or fold):
-                from ai.danger_model import predict
-
-                probs = predict(P.danger_model, state, seat)
-                if P.dm_always:
-                    fold = {0: P.dm_ready, 1: P.dm_one}.get(current, P.dm_far)
-                else:
-                    probs = [min(1.0, float(x) * P.dm_scale) for x in probs]
-                suspects = []
             self.last_fold = fold  # read by agents that build on this one
             for a in legal:
                 score = self._turn_score(a, counts, n_melds, seen, table)
@@ -142,9 +123,7 @@ class RuleAgent:
                     if a.tile in value_tiles:
                         score -= P.value_keep
                 if fold and a.type in (ActionType.DISCARD, ActionType.TING) and a.tile is not None:
-                    if probs is not None:
-                        danger = float(probs[a.tile]) if a.tile < 34 else 0.0
-                    elif suspects:
+                    if suspects:
                         danger = suspected_danger(state, a.tile, seen, suspects)
                     else:
                         danger = tile_danger(state, seat, a.tile, seen)

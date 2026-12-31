@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Community agent submissions (SPEC 06.4, 09.1, P9-6).
 
 A submission zip holds agent.py, manifest.json, requirements.txt and optionally
@@ -28,7 +29,7 @@ from backend.models import Agent, EloHistory, User, new_id
 from backend.security_middleware import clean_text
 
 router = APIRouter(prefix="/agents", tags=["agents"])
-log = logging.getLogger("maijong.agents")
+log = logging.getLogger("tw16.agents")
 
 MAX_ZIP_BYTES = 200 * 1024 * 1024  # the upload itself, and again what it unpacks to
 MAX_TEXT_BYTES = 1024 * 1024  # manifest.json and requirements.txt are read into memory
@@ -141,7 +142,7 @@ def _unpack(z: zipfile.ZipFile, directory: Path) -> str | None:
 
 def _validate_later(agent_id: str, directory: Path) -> None:
     def run() -> None:
-        from maijong_sdk.validation import validate_submission
+        from tw16_sdk.validation import validate_submission
 
         try:
             report = validate_submission(directory, games=10)

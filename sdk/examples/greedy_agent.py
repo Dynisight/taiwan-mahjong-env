@@ -1,10 +1,11 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """A rule-based agent built on the engine's shanten tables.
 
-python -m maijong_sdk.evaluate --agent greedy_agent:MyGreedyAgent --opponent random
+python -m tw16_sdk.evaluate --agent greedy_agent:MyGreedyAgent --opponent random
 """
 
-from maijong_sdk import Action, ActionType, BaseAgent, Observation
-from maijong_sdk.agents import GreedyAgent
+from tw16_sdk import Action, ActionType, BaseAgent, Observation
+from tw16_sdk.agents import GreedyAgent
 
 
 class MyGreedyAgent(BaseAgent):

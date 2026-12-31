@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 # Start the backend (port 8000) and frontend (port 3000) for local play.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-uv sync --inexact --extra backend --quiet   # keep the ai extra (torch) if installed
+uv sync --inexact --extra backend --quiet
 (cd frontend && pnpm install --silent)
 trap 'kill 0' EXIT
 # listen on every interface like `next dev`, so a phone on the same Wi-Fi can play too

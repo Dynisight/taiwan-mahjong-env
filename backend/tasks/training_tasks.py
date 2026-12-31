@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Celery task definitions (optional; used when CELERY_BROKER_URL is set).
 
 Start a worker with:  celery -A backend.tasks.training_tasks worker -l info
@@ -19,27 +20,15 @@ except ImportError:  # celery is optional for local development
 
 app: Any = None
 if Celery is not None and os.environ.get("CELERY_BROKER_URL"):
-    app = Celery("maijong", broker=os.environ["CELERY_BROKER_URL"],
+    app = Celery("tw16", broker=os.environ["CELERY_BROKER_URL"],
                  backend=os.environ.get("CELERY_RESULT_BACKEND"))
 
-    @app.task(name="maijong.simulate")
-    def simulate(job_id: str, specs: list[str], hands: int, seed: int) -> None:
-        from backend.tasks.runner import _simulation
-
-        _simulation(job_id, specs, hands, seed)
-
-    @app.task(name="maijong.train")
-    def train(job_id: str, kind: str, config: dict[str, Any]) -> None:
-        from backend.tasks.runner import start_training
-
-        start_training(job_id, kind, config)
-
-    @app.task(name="maijong.arena_match")
+    @app.task(name="tw16.arena_match")
     def arena_match() -> dict[str, Any] | None:
         """Play one rated match between eligible agents (see backend.arena)."""
         return run_one_arena_match()
 
-    @app.task(name="maijong.verify_replays")
+    @app.task(name="tw16.verify_replays")
     def verify_replays() -> dict[str, int]:
         """Re-run hands that were never verified (SPEC 11, see backend.replay_check)."""
         return run_replay_sweep()
@@ -47,10 +36,10 @@ if Celery is not None and os.environ.get("CELERY_BROKER_URL"):
     _schedule: dict[str, Any] = {}
     _interval = float(os.environ.get("ARENA_INTERVAL", "0"))
     if _interval > 0:
-        _schedule["arena-match"] = {"task": "maijong.arena_match", "schedule": _interval}
+        _schedule["arena-match"] = {"task": "tw16.arena_match", "schedule": _interval}
     _verify_every = float(os.environ.get("REPLAY_VERIFY_INTERVAL", "3600"))
     if _verify_every > 0:
-        _schedule["verify-replays"] = {"task": "maijong.verify_replays", "schedule": _verify_every}
+        _schedule["verify-replays"] = {"task": "tw16.verify_replays", "schedule": _verify_every}
     app.conf.beat_schedule = _schedule
 
 

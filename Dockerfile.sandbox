@@ -1,8 +1,9 @@
-# Image for running submitted agents (MAIJONG_SANDBOX=docker, SPEC P9-5).
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
+# Image for running submitted agents (TW16_SANDBOX=docker, SPEC P9-5).
 # The platform starts it with --network none, a memory cap and the submission mounted
-# read-only at /submission:  python -m maijong_sdk.sandbox /submission
-#   docker build -f Dockerfile.sandbox -t maijong-sandbox .
-#   docker build -f Dockerfile.sandbox --build-arg WITH_TORCH=1 -t maijong-sandbox .
+# read-only at /submission:  python -m tw16_sdk.sandbox /submission
+#   docker build -f Dockerfile.sandbox -t tw16-sandbox .
+#   docker build -f Dockerfile.sandbox --build-arg WITH_TORCH=1 -t tw16-sandbox .
 FROM python:3.12-slim
 ARG WITH_TORCH=0
 RUN pip install --no-cache-dir "numpy>=1.26" \
@@ -10,9 +11,9 @@ RUN pip install --no-cache-dir "numpy>=1.26" \
          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu; \
        fi \
     && useradd --create-home --uid 10001 agent
-COPY engine /opt/maijong/engine
-COPY sdk/maijong_sdk /opt/maijong/maijong_sdk
-ENV PYTHONPATH=/opt/maijong PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY engine /opt/tw16/engine
+COPY sdk/tw16_sdk /opt/tw16/tw16_sdk
+ENV PYTHONPATH=/opt/tw16 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER agent
 WORKDIR /submission
-CMD ["python", "-m", "maijong_sdk.sandbox", "/submission"]
+CMD ["python", "-m", "tw16_sdk.sandbox", "/submission"]

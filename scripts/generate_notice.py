@@ -1,7 +1,9 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Write NOTICE (SPEC appendix B.2): copyright, licences and third-party runtime dependencies.
 
-Versions and licences come from the installed packages (Python: the backend and ai extras
-plus the SDK's rl extra; frontend: package.json dependencies). Re-run after upgrading:
+Versions and licences come from the installed packages (Python: backend extra;
+frontend: package.json dependencies).
+Re-run after upgrading:
 
     uv run python scripts/generate_notice.py
 """
@@ -16,12 +18,17 @@ from importlib import metadata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEADER = """mAIjong
+HEADER = """TW16 Mahjong Env
+Copyright 2026 TW16 Mahjong Env contributors (modifications)
+
+This product is derived from mAIjong (https://github.com/ShiYu0318/mAIjong):
+
+mAIjong
 Copyright 2026-present ShiYu Huang (黃士育) and mAIjong contributors
 
-The platform (engine, backend, AI training pipeline and frontend) is licensed under the
-Apache License, Version 2.0 (see LICENSE). The sdk/ directory (maijong-sdk) is licensed
-under the MIT License (see sdk/LICENSE).
+The platform (engine, backend and frontend) is licensed under the Apache License,
+Version 2.0 (see LICENSE). The sdk/ directory is licensed under the MIT License
+(see sdk/LICENSE).
 
 This product includes the third-party software listed below, each under its own licence.
 """
@@ -34,9 +41,7 @@ _NAME = re.compile(r"^[A-Za-z0-9_.\-]+")
 
 def _python_requirements() -> list[str]:
     root = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    sdk = tomllib.loads((ROOT / "sdk" / "pyproject.toml").read_text())["project"]
-    reqs = [r for extra in ("backend", "ai") for r in root["optional-dependencies"][extra]]
-    reqs += sdk.get("optional-dependencies", {}).get("rl", [])
+    reqs = [r for r in root["optional-dependencies"]["backend"]]
     names = {m.group(0).lower() for r in reqs if (m := _NAME.match(r))}
     return sorted(names)
 

@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Replay file storage (SPEC P6-2): a local folder by default, MinIO / S3 when configured.
 
 S3 settings: S3_ENDPOINT (e.g. http://s3:8333), S3_BUCKET, S3_ACCESS_KEY, S3_SECRET_KEY, and
@@ -15,7 +16,7 @@ from typing import Any, Protocol
 
 from backend.config import get_settings
 
-log = logging.getLogger("maijong.storage")
+log = logging.getLogger("tw16.storage")
 PRESIGN_SECONDS = 3600
 
 

@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 name: CI
 
 on:
@@ -74,18 +75,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build images
         run: |
-          docker build -f Dockerfile.backend -t maijong-backend .
-          docker build -f Dockerfile.frontend -t maijong-frontend .
-          docker build -f Dockerfile.sandbox -t maijong-sandbox .
+          docker build -f Dockerfile.backend -t tw16-backend .
+          docker build -f Dockerfile.frontend -t tw16-frontend .
+          docker build -f Dockerfile.sandbox -t tw16-sandbox .
       - name: Sandbox runs an agent with no network
         run: |
           mkdir -p /tmp/sub && cp sdk/examples/random_agent.py /tmp/sub/agent.py
           echo '{"agent_class": "MyRandomAgent"}' > /tmp/sub/manifest.json
           echo '{"op": "quit"}' | docker run --rm -i --network none --memory 512m \
-            -v /tmp/sub:/submission:ro maijong-sandbox
+            -v /tmp/sub:/submission:ro tw16-sandbox
       - name: Backend starts and answers health checks
         run: |
-          docker run -d --name api -p 8000:8000 -e DATABASE_URL=sqlite:////tmp/m.db maijong-backend
+          docker run -d --name api -p 8000:8000 -e DATABASE_URL=sqlite:////tmp/m.db tw16-backend
           for i in $(seq 1 30); do curl -sf localhost:8000/healthz && exit 0; sleep 2; done
           docker logs api; exit 1
       - name: The whole compose stack comes up

@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { expect, type Page, test } from "@playwright/test";
 
 type Played = { games: string[]; seat: number };
@@ -100,7 +101,7 @@ for (const [width, height] of [[1440, 900], [390, 844], [844, 390]]) {
 
 test("profile and review read in English", async ({ page }) => {
   const { games } = await playMatch(page);
-  await page.evaluate(() => localStorage.setItem("maijong.locale", "en"));
+  await page.evaluate(() => localStorage.setItem("tw16.locale", "en"));
   for (const path of ["/profile", ...games.slice(0, 3).map((g) => `/replay/${g}#review`)]) {
     await page.goto("about:blank");
     await page.goto(path);

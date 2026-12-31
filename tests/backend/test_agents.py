@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import io
 import json
 import time
@@ -5,7 +6,7 @@ import warnings
 import zipfile
 from pathlib import Path
 
-from maijong_sdk.cli import pack
+from tw16_sdk.cli import pack
 
 from tests.backend.conftest import auth, register
 

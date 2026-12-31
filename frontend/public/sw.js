@@ -1,7 +1,8 @@
-/* mAIjong service worker: cache static assets, fall back to /offline for pages. */
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
+/* TW16 Mahjong service worker: cache static assets, fall back to /offline for pages. */
 const VERSION = "v1";
-const STATIC = `maijong-static-${VERSION}`;
-const PAGES = `maijong-pages-${VERSION}`;
+const STATIC = `tw16-static-${VERSION}`;
+const PAGES = `tw16-pages-${VERSION}`;
 const PRECACHE = ["/offline", "/icons/icon-192.png", "/icons/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

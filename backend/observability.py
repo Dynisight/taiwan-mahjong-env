@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Optional error tracking (SPEC 12). With SENTRY_DSN set and `sentry-sdk` installed
 (`uv pip install sentry-sdk`), unhandled errors are reported to Sentry."""
 
@@ -7,7 +8,7 @@ import logging
 import os
 import re
 
-log = logging.getLogger("maijong")
+log = logging.getLogger("tw16")
 
 _TOKEN = re.compile(r"(token=)[^&\s\"]+")
 

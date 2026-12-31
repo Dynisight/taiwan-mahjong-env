@@ -1,10 +1,11 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 /**
  * Synthesised sound effects (Web Audio, no asset files). Every interaction gets a short,
  * tactile cue; big moments (calls, wins, level-ups) get louder, longer ones.
  */
 import { create } from "zustand";
 
-const MUTE_KEY = "maijong.muted";
+const MUTE_KEY = "tw16.muted";
 
 interface SoundState {
   muted: boolean;

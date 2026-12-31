@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """In-process room runtime: seats, match flow, bots, timers and broadcasting.
 
 Each room owns an asyncio lock; every state change happens under it. Scheduled bot
@@ -50,7 +51,7 @@ from engine.game import (
 from engine.match import MatchState, finish_hand, new_match, ranks, start_hand
 from engine.score import ScoringRules
 
-log = logging.getLogger("maijong.hub")
+log = logging.getLogger("tw16.hub")
 
 HINT_COOLDOWN = 5.0
 HINT_LIMIT_RANKED = 3

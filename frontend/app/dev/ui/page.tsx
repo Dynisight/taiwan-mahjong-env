@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import { Avatar } from "@/components/Game/Avatar";
@@ -51,7 +52,7 @@ export default function UiGallery() {
       </Panel>
       <Panel title="頭像、等級、段位">
         <div className="flex flex-wrap items-center gap-6">
-          <Avatar name="麥醬" size={56} progress={0.62} />
+          <Avatar name="TW16 麻將" size={56} progress={0.62} />
           <Avatar name="電腦一號" size={44} active />
           <Avatar name="alice" size={44} progress={0.2} ringColor="#38d0ff" />
           {[1300, 1500, 1600, 1700, 1800, 1950].map((r) => <RankBadge key={r} rating={r} />)}

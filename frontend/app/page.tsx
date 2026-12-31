@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import Link from "next/link";
@@ -15,7 +16,7 @@ import { sfx } from "@/lib/sfx";
 import { TAI_RULES, type TaiRules, taiRulesSummary } from "@/lib/taiRules";
 import { useAccount } from "@/store/accountStore";
 import { GameIcon } from "@/components/Game/GameIcon";
-import { Award, Bot, Check, FlaskConical, Gift, GraduationCap, type LucideIcon, Palette, Target, Trophy, Users, Zap } from "lucide-react";
+import { Award, Bot, Check, Gift, GraduationCap, type LucideIcon, Palette, Target, Trophy, Users, Zap } from "lucide-react";
 
 // a real 平胡 hand: 123萬 456萬 789筒 234條 678條 + 55筒
 const SAMPLE_HAND = [0, 1, 2, 3, 4, 5, 24, 25, 26, 10, 11, 12, 14, 15, 16, 22, 22];
@@ -79,8 +80,7 @@ export default function Lobby() {
     <main className="mx-auto max-w-7xl px-4 pt-4 pb-12 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="font-display text-2xl font-black tracking-wide">
-          <span className="bg-gradient-to-r from-gold to-amber bg-clip-text text-transparent">{t("麥醬")}</span>
-          <span className="ml-1 text-sm font-bold text-mist">mAIjong</span>
+          <span className="bg-gradient-to-r from-gold to-amber bg-clip-text text-transparent">{t("TW16 麻將")}</span>
         </Link>
         <PlayerBar />
       </header>
@@ -89,7 +89,7 @@ export default function Lobby() {
         <div className="min-w-0 animate-rise">
           <h1 className="font-display text-6xl leading-none font-black sm:text-8xl">
             <span className="bg-gradient-to-b from-white to-ivory-dim bg-clip-text text-transparent drop-shadow-[0_6px_0_rgb(0_0_0_/_0.25)]">
-              {t("麥醬")}
+              {t("TW16 麻將")}
             </span>
           </h1>
           <p className="mt-4 max-w-lg text-lg text-ivory-dim">
@@ -234,7 +234,6 @@ export default function Lobby() {
           ["/shop", Palette, t("外觀商店")],
           ["/profile", Award, t("成就與檔案")],
           ["/agents", Bot, t("社群 AI")],
-          ["/lab", FlaskConical, t("實驗室")],
         ] as const).map(([href, Icon, label]) => (
           <Link key={href} href={href}
             className="flex items-center gap-1.5 rounded-full bg-black/25 px-4 py-2 font-bold text-ivory-dim transition hover:-translate-y-0.5 hover:bg-black/40 hover:text-ivory">
@@ -244,7 +243,7 @@ export default function Lobby() {
       </nav>
 
       <footer className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-mist">
-        <span>© 2026 ShiYu Huang (黃士育)</span>
+        <span>{t("衍生自")} mAIjong · © 2026 ShiYu Huang (黃士育)</span>
         <span aria-hidden="true">·</span>
         <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className="underline hover:text-ivory">
           Apache-2.0

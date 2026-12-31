@@ -1,7 +1,8 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Prometheus metrics in the plain text exposition format (SPEC 12: monitoring).
 
 Exposed at GET /metrics; set METRICS_TOKEN to require `Authorization: Bearer <token>`.
-Hands per hour is `rate(maijong_hands_total[1h]) * 3600` on the Prometheus side.
+Hands per hour is `rate(tw16_hands_total[1h]) * 3600` on the Prometheus side.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import threading
 import time
 from typing import Any
 
-log = logging.getLogger("maijong.metrics")
+log = logging.getLogger("tw16.metrics")
 
 
 class Metrics:
@@ -60,35 +61,35 @@ def celery_queue_depth() -> int | None:
 def render(rooms: Any) -> str:
     m = METRICS
     lines = [
-        "# HELP maijong_hands_total Finished hands by outcome.",
-        "# TYPE maijong_hands_total counter",
+        "# HELP tw16_hands_total Finished hands by outcome.",
+        "# TYPE tw16_hands_total counter",
     ]
     with m._lock:
         hands = dict(m.hands) or {"HU": 0}
         matches, ws_open = m.matches, m.ws_open
-    lines += [f'maijong_hands_total{{kind="{k}"}} {v}' for k, v in sorted(hands.items())]
+    lines += [f'tw16_hands_total{{kind="{k}"}} {v}' for k, v in sorted(hands.items())]
     live = list(getattr(rooms, "rooms", {}).values())
     in_game = sum(1 for r in live if getattr(r, "status", "") in ("IN_GAME", "ROUND_END"))
     lines += [
-        "# HELP maijong_matches_total Finished matches.",
-        "# TYPE maijong_matches_total counter",
-        f"maijong_matches_total {matches}",
-        "# HELP maijong_ws_connections Open game WebSocket connections.",
-        "# TYPE maijong_ws_connections gauge",
-        f"maijong_ws_connections {ws_open}",
-        "# HELP maijong_rooms Rooms held by this instance, and how many are mid-game.",
-        "# TYPE maijong_rooms gauge",
-        f'maijong_rooms{{state="all"}} {len(live)}',
-        f'maijong_rooms{{state="playing"}} {in_game}',
-        "# HELP maijong_uptime_seconds Seconds since the process started.",
-        "# TYPE maijong_uptime_seconds gauge",
-        f"maijong_uptime_seconds {time.time() - m.started:.0f}",
+        "# HELP tw16_matches_total Finished matches.",
+        "# TYPE tw16_matches_total counter",
+        f"tw16_matches_total {matches}",
+        "# HELP tw16_ws_connections Open game WebSocket connections.",
+        "# TYPE tw16_ws_connections gauge",
+        f"tw16_ws_connections {ws_open}",
+        "# HELP tw16_rooms Rooms held by this instance, and how many are mid-game.",
+        "# TYPE tw16_rooms gauge",
+        f'tw16_rooms{{state="all"}} {len(live)}',
+        f'tw16_rooms{{state="playing"}} {in_game}',
+        "# HELP tw16_uptime_seconds Seconds since the process started.",
+        "# TYPE tw16_uptime_seconds gauge",
+        f"tw16_uptime_seconds {time.time() - m.started:.0f}",
     ]
     depth = celery_queue_depth()
     if depth is not None:
         lines += [
-            "# HELP maijong_celery_queue_depth Tasks waiting in the Celery queue.",
-            "# TYPE maijong_celery_queue_depth gauge",
-            f"maijong_celery_queue_depth {depth}",
+            "# HELP tw16_celery_queue_depth Tasks waiting in the Celery queue.",
+            "# TYPE tw16_celery_queue_depth gauge",
+            f"tw16_celery_queue_depth {depth}",
         ]
     return "\n".join(lines) + "\n"

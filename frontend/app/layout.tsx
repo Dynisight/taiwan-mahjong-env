@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import type { Metadata, Viewport } from "next";
 import { AccountLoader } from "@/components/Account/AccountLoader";
 import { LevelUpShow } from "@/components/Game/LevelUpShow";
@@ -9,12 +10,12 @@ import "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "麥醬 mAIjong",
+  title: "TW16 麻將",
   description: "台灣十六張麻將：線上對戰、AI 對手與牌技練習",
-  applicationName: "麥醬 mAIjong",
+  applicationName: "TW16 麻將",
   authors: [{ name: "ShiYu Huang (黃士育)", url: "https://github.com/ShiYu0318" }],
   creator: "ShiYu Huang (黃士育)",
-  appleWebApp: { capable: true, title: "麥醬", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "TW16 麻將", statusBarStyle: "black-translucent" },
   icons: {
     icon: [{ url: "/icons/icon-192.png", sizes: "192x192" }],
     apple: "/icons/apple-touch-icon.png",

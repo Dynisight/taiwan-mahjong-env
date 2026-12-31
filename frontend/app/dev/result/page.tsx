@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import { useEffect } from "react";
@@ -6,7 +7,7 @@ import type { WinPayload } from "@/lib/protocol";
 import { useAccount } from "@/store/accountStore";
 import { useGame } from "@/store/gameStore";
 
-const NAMES = ["麥醬玩家", "電腦二號", "電腦三號", "電腦四號"];
+const NAMES = ["TW16麻將玩家", "電腦二號", "電腦三號", "電腦四號"];
 const WIN: WinPayload = {
   kind: "HU", winner: 0, loser: null, self_draw: true, win_tile: 22, flower_win: null,
   hand: [9, 10, 11, 12, 13, 14, 15, 16, 17, 9, 10, 11, 13, 13, 13, 22, 22].map((t) => (t < 18 ? t : 22)),

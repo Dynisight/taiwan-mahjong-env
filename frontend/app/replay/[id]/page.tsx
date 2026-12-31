@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import { TableFelt, TableHud, useTableLayout } from "@/components/Board/TableOverlay";
@@ -134,7 +135,7 @@ export default function ReplayPage() {
   return (
     <main className="flex h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-felt-line px-3 py-1.5 text-sm sm:px-4 lg:gap-x-4 lg:py-2 short:py-0.5">
-        <Link href="/" className="font-display text-xl">{t("麥醬")}</Link>
+        <Link href="/" className="font-display text-xl">TW16</Link>
         <span className="min-w-0 flex-1 truncate text-mist sm:flex-none">
           {t("錄影・{wind}風圈第 {n} 手", { wind: windName(game?.round_wind ?? 0), n: (game?.hand_index ?? 0) + 1 })}
           {frame.view.dealer_streak > 0 && <span className="ml-1 text-gold">{t("連 {n}", { n: frame.view.dealer_streak })}</span>}

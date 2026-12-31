@@ -1,8 +1,9 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { expect, type Page, test } from "@playwright/test";
 
 test("create a table with AI seats and play several turns", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "麥醬" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "TW16 麻將" })).toBeVisible();
   await page.getByRole("button", { name: "開桌" }).click();
   await page.waitForURL(/\/room\//);
   await expect(page.getByRole("heading", { name: "等待開局" })).toBeVisible();
@@ -123,8 +124,8 @@ test("joining a table that already started explains why, in the interface langua
 });
 
 test("every page reads in English once switched", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("maijong.locale", "en"));
-  const pages = ["/", "/agents", "/lab", "/offline", "/practice", "/tutor", "/tutor/analyze", "/tutor/quiz",
+  await page.addInitScript(() => localStorage.setItem("tw16.locale", "en"));
+  const pages = ["/", "/agents", "/offline", "/practice", "/tutor", "/tutor/analyze", "/tutor/quiz",
     "/tutor/lesson/calls", "/tutor/lesson/nope", "/leaderboard", "/profile", "/shop", "/no-such-page"];
   for (const path of pages) {
     await page.goto(path);
@@ -206,7 +207,7 @@ test("lesson progress follows the account to another device", async ({ page, req
     headers: { Authorization: `Bearer ${reg.token}` }, data: { status: "COMPLETED", quiz_score: 1 },
   });
   // a fresh browser that only knows the account, not the local lesson record
-  await page.addInitScript((token) => localStorage.setItem("maijong.token", token), reg.token);
+  await page.addInitScript((token) => localStorage.setItem("tw16.token", token), reg.token);
   await page.goto("/tutor");
   await expect(page.getByText("1 / 8")).toBeVisible();
 });
@@ -274,7 +275,7 @@ test.describe("phone screen", () => {
   });
 
   test("the leaderboard podium fits in English", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("maijong.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("tw16.locale", "en"));
     await page.goto("/leaderboard");
     const podium = page.getByRole("region", { name: "Top three" }).or(page.locator("section[aria-label='Top three']"));
     await expect(podium.first()).toBeVisible();
@@ -312,7 +313,7 @@ test("result show counts down to the next hand and lists readiness on a draw", a
   await expect(page.getByText("未聽").first()).toBeVisible();
 });
 
-const TOKEN = "maijong.token";
+const TOKEN = "tw16.token";
 
 test("a guest keeps the account through an outage and catches up afterwards", async ({ page }) => {
   await page.goto("/");
@@ -393,7 +394,7 @@ async function sitAt(page: Page, config: object) {
   await page.goto("/");
   const { room_id } = await (await page.request.post(`${API}/rooms`, { data: { type: "PRIVATE", config } })).json();
   const j = await (await page.request.post(`${API}/rooms/${room_id}/join`, { data: {} })).json();
-  await page.evaluate(([id, ticket]) => localStorage.setItem(`maijong.ticket.${id}`, ticket),
+  await page.evaluate(([id, ticket]) => localStorage.setItem(`tw16.ticket.${id}`, ticket),
     [room_id, JSON.stringify({ seat: j.seat, token: j.ws_token })]);
   await page.goto(`/room/${room_id}`);
   await page.getByRole("button", { name: "開始", exact: true }).click();

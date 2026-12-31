@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
 const API = `${process.env.E2E_API ?? "http://localhost:8010"}/api/v1`;
@@ -22,7 +23,7 @@ async function table(page: Page, browser: Browser, humans: 1 | 2 = 2) {
 /** Plays this page's seat to the end of the match over a second connection. */
 const autoplay = (page: Page, api: string) => page.evaluate((base) => new Promise<void>((done) => {
   const id = location.pathname.split("/").pop();
-  const { token } = JSON.parse(localStorage.getItem(`maijong.ticket.${id}`)!) as { token: string };
+  const { token } = JSON.parse(localStorage.getItem(`tw16.ticket.${id}`)!) as { token: string };
   const ws = new WebSocket(`${base.replace(/^http/, "ws").replace("/api/v1", "")}/ws/game/${id}?token=${token}`);
   let timer: ReturnType<typeof setTimeout>;
   let hand: number[] = [];

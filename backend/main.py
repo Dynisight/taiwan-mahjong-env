@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """FastAPI application factory.
 
 Run locally:  uv run uvicorn backend.main:app --reload
@@ -30,7 +31,6 @@ from backend.routers import (
     auth,
     competition,
     games,
-    lab,
     practice,
     profile,
     rooms,
@@ -121,7 +121,7 @@ async def _arena_loop(interval: float) -> None:
         try:
             await asyncio.to_thread(run_one_arena_match)
         except Exception:
-            logging.getLogger("maijong.arena").exception("arena match failed")
+            logging.getLogger("tw16.arena").exception("arena match failed")
 
 
 @asynccontextmanager
@@ -135,7 +135,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
                                   progress_hook=_progress)
     restored = await app.state.rooms.restore()
     if restored:
-        logging.getLogger("maijong").info("restored %d rooms from Redis", restored)
+        logging.getLogger("tw16").info("restored %d rooms from Redis", restored)
     interval = float(os.environ.get("ARENA_INTERVAL", "0"))
     in_process = interval > 0 and not os.environ.get("CELERY_BROKER_URL")
     arena = asyncio.create_task(_arena_loop(interval)) if in_process else None
@@ -153,8 +153,8 @@ def create_app() -> FastAPI:
     settings = get_settings()
     if settings.secret_key == Settings().secret_key and not settings.debug and \
             settings.database_url.startswith("postgresql"):
-        logging.getLogger("maijong").warning("SECRET_KEY is the development default; set one")
-    app = FastAPI(title="mAIjong", version="0.1.0", lifespan=lifespan)
+        logging.getLogger("tw16").warning("SECRET_KEY is the development default; set one")
+    app = FastAPI(title="TW16 Mahjong", version="0.1.0", lifespan=lifespan)
     app.add_middleware(SecurityMiddleware)
     app.add_middleware(
         CORSMiddleware,
@@ -168,7 +168,6 @@ def create_app() -> FastAPI:
     app.include_router(rooms.router, prefix=API_PREFIX)
     app.include_router(tutor.router, prefix=API_PREFIX)
     app.include_router(games.router, prefix=API_PREFIX)
-    app.include_router(lab.router, prefix=API_PREFIX)
     app.include_router(agents.router, prefix=API_PREFIX)
     app.include_router(competition.router, prefix=API_PREFIX)
     app.include_router(practice.router, prefix=API_PREFIX)

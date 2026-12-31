@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { expect, type Page, test } from "@playwright/test";
 import { autoDecision } from "../../frontend/lib/autoPlay";
 import type { Action, ActionType } from "../../frontend/lib/protocol";
@@ -203,7 +204,7 @@ for (const [width, height] of [[1440, 900], [844, 390]]) {
     });
 
     test("bubbles, switches and the header keep clear of everything else", async ({ page }) => {
-      await page.addInitScript(() => localStorage.setItem("maijong.locale", "en"));
+      await page.addInitScript(() => localStorage.setItem("tw16.locale", "en"));
       const { inject, view } = await heldTable(page);
       const tiles = [...Array(34).keys()];
       inject("ACTION_REQUEST", { player: view.you, deadline: Date.now() / 1000 + 25, waits: {},
@@ -248,7 +249,7 @@ for (const [width, height] of [[1440, 900], [844, 390]]) {
 
 test("the table header fits the smallest landscape phone in English", async ({ page }) => {
   await page.setViewportSize({ width: 667, height: 375 });
-  await page.addInitScript(() => localStorage.setItem("maijong.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("tw16.locale", "en"));
   const { inject, view } = await heldTable(page);
   inject("STATE_UPDATE", { ...view, dealer_streak: 9, hand_no: 28, round_wind: 1 });
   await expect(page.locator("header")).toContainText("streak 9");
@@ -262,7 +263,7 @@ test("a quick phrase shows beside the speaker's seat, in each reader's language"
   await page.getByRole("button", { name: "開桌" }).click();
   await page.waitForURL(/\/room\//);
   const friend = await (await browser.newContext({ viewport: { width: 844, height: 390 } })).newPage();
-  await friend.addInitScript(() => localStorage.setItem("maijong.locale", "en"));
+  await friend.addInitScript(() => localStorage.setItem("tw16.locale", "en"));
   await friend.goto(page.url());
   await friend.getByRole("button", { name: "Take a seat" }).click();
   await expect(friend.getByRole("heading", { name: "Waiting to start" })).toBeVisible();
@@ -296,7 +297,7 @@ test("the tai lesson leads to the full table, which fits a phone in both languag
   await page.getByRole("link", { name: "看完整台數表" }).click();
   await expect(page.getByRole("heading", { name: "台數表" })).toBeVisible();
   await expect(page.locator("[data-tai]")).toHaveCount(38);
-  await page.evaluate(() => localStorage.setItem("maijong.locale", "en"));
+  await page.evaluate(() => localStorage.setItem("tw16.locale", "en"));
   await page.reload();
   await expect(page.getByRole("heading", { name: "Tai table" })).toBeVisible();
   const chinese = (await page.locator("main").innerText()).match(/[\u4e00-\u9fff]{2,}/g) ?? [];

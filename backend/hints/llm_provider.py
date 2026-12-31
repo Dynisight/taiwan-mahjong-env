@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Natural-language explanations for hints and coaching (SPEC P5-4, OQ-08).
 
 TemplateProvider is the default and needs no network. Set HINT_LLM_PROVIDER=openai and
@@ -16,7 +17,7 @@ import httpx
 from backend.config import get_settings
 from engine import tiles
 
-log = logging.getLogger("maijong.hints")
+log = logging.getLogger("tw16.hints")
 
 
 def shanten_text(sh: int) -> str:

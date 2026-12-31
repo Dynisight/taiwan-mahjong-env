@@ -1,7 +1,8 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 from collections import Counter
 
 import pytest
-from maijong_sdk.types import observe
+from tw16_sdk.types import observe
 
 from ai.agents import LEVEL5_PARAMS, RuleAgent
 from ai.agents.rule_agent import _visible_counts

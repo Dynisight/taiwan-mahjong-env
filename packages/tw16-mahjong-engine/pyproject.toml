@@ -1,0 +1,19 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
+[project]
+name = "tw16-mahjong-engine"
+version = "0.1.0"
+description = "Taiwanese 16-tile mahjong rule engine used by TW16 Mahjong."
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ShiYu Huang (黃士育)" }]
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"../../engine" = "engine"

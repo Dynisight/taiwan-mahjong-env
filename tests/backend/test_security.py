@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 from backend.security_middleware import TokenBucket, clean_text
 
 
@@ -47,7 +48,7 @@ def test_origin_regex_can_be_switched_off(monkeypatch):
     finally:
         config.get_settings.cache_clear()
     monkeypatch.delenv("CORS_ORIGIN_REGEX")
-    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@db/maijong")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@db/tw16")
     config.get_settings.cache_clear()
     try:
         assert config.get_settings().cors_origin_regex is None  # production: explicit list only

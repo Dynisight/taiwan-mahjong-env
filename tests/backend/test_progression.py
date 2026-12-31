@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Player progression: levels, bonus, missions, achievements, shop and guest accounts."""
 
 from __future__ import annotations
@@ -116,7 +117,7 @@ def test_guest_profile_bonus_shop_and_upgrade(client):
     assert buy.status_code == 409  # 500 < 800
     shop = client.get("/api/v1/shop", headers=auth(token)).json()
     assert shop["items"]["tile_back"][0]["equipped"]
-    body = {"username": "麥醬玩家", "email": "me@example.com", "password": "secret1"}
+    body = {"username": "TW16麻將玩家", "email": "me@example.com", "password": "secret1"}
     up = client.post("/api/v1/auth/upgrade", headers=auth(token), json=body)
     assert up.status_code == 200 and not up.json()["user"]["is_guest"]
     login = client.post("/api/v1/auth/login",

@@ -1,9 +1,10 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import { PageShell } from "@/components/Game/PageShell";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LineChart } from "@/components/Lab/LineChart";
+import { LineChart } from "@/components/Game/LineChart";
 import { type AgentInfo, agentsApi, ApiError, competition } from "@/lib/api";
 import { localName, useT } from "@/lib/i18n";
 import { useAccount } from "@/store/accountStore";

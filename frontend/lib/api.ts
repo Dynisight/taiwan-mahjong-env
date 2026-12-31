@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { translate } from "./i18n";
 import type { RoomInfo } from "./protocol";
 import type { TaiRules } from "./taiRules";
@@ -14,7 +15,7 @@ export function wsUrl(): string {
   return process.env.NEXT_PUBLIC_WS_URL ?? apiUrl().replace(/^http/, "ws");
 }
 
-const TOKEN_KEY = "maijong.token";
+const TOKEN_KEY = "tw16.token";
 
 export function authToken(): string | null {
   try {
@@ -151,7 +152,7 @@ export const rooms = {
 /** Seat tickets are kept per room so a refresh reconnects to the same seat. */
 export function saveTicket(roomId: string, j: JoinResult) {
   try {
-    localStorage.setItem(`maijong.ticket.${roomId}`, JSON.stringify({ seat: j.seat, token: j.ws_token }));
+    localStorage.setItem(`tw16.ticket.${roomId}`, JSON.stringify({ seat: j.seat, token: j.ws_token }));
   } catch {
     /* ignore */
   }
@@ -159,7 +160,7 @@ export function saveTicket(roomId: string, j: JoinResult) {
 
 export function loadTicket(roomId: string): { seat: number; token: string } | null {
   try {
-    const raw = localStorage.getItem(`maijong.ticket.${roomId}`);
+    const raw = localStorage.getItem(`tw16.ticket.${roomId}`);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -168,7 +169,7 @@ export function loadTicket(roomId: string): { seat: number; token: string } | nu
 
 export function clearTicket(roomId: string) {
   try {
-    localStorage.removeItem(`maijong.ticket.${roomId}`);
+    localStorage.removeItem(`tw16.ticket.${roomId}`);
   } catch {
     /* ignore */
   }
@@ -318,67 +319,6 @@ export const games = {
   annotate: (id: string, seq: number, note: string) =>
     api<Annotation>(`/games/${id}/annotations`, { method: "POST", json: { seq, note } }),
   mine: (userId: string) => api<GameSummary[]>(`/users/${userId}/games`),
-};
-
-export interface AgentStats {
-  agent: string;
-  win_rate: number;
-  self_draw_rate: number;
-  deal_in_rate: number;
-  avg_score: number;
-  avg_tai_on_win: number;
-  win_share?: number;
-  p_value?: number;
-}
-
-export interface LabJob {
-  id: string;
-  kind: string;
-  status: "QUEUED" | "RUNNING" | "DONE" | "FAILED" | "STOPPED";
-  config: Record<string, unknown>;
-  metrics: {
-    progress?: number;
-    done?: number;
-    error?: string;
-    summary?: { hands: number; draw_rate: number; seats: (AgentStats & { hands: number })[] };
-    agents?: AgentStats[];
-  };
-  created_at: string;
-  finished_at: string | null;
-}
-
-export type MetricPoint = { step: number; time: number } & Record<string, number>;
-
-export interface LabRun {
-  name: string;
-  kind: string;
-  updated_at: number;
-  points: number;
-  last_step: number | null;
-  eval_win_rate: number | null;
-}
-
-export const lab = {
-  agents: () => api<string[]>("/lab/agents"),
-  jobs: () => api<LabJob[]>("/lab/jobs"),
-  job: (id: string) => api<LabJob>(`/lab/jobs/${id}`),
-  simulate: (seats: string[], n_games: number, seed: number) =>
-    api<{ job_id: string }>("/lab/simulate", { method: "POST", json: { seats, n_games, seed } }),
-  compare: (agents: string[], n_games: number) =>
-    api<{ job_id: string }>("/lab/compare", { method: "POST", json: { agents, n_games } }),
-  train: (kind: string, config: Record<string, unknown>) =>
-    api<{ job_id: string }>("/lab/training", { method: "POST", json: { kind, config } }),
-  training: (id: string, since?: number) =>
-    api<LabJob & { series: MetricPoint[] }>(`/lab/training/${id}${since !== undefined ? `?since=${since}` : ""}`),
-  runs: () => api<LabRun[]>("/lab/runs"),
-  run: (name: string, since?: number) =>
-    api<{ name: string; config: Record<string, unknown>; series: MetricPoint[] }>(
-      `/lab/runs/${encodeURIComponent(name)}${since !== undefined ? `?since=${since}` : ""}`),
-  stop: (id: string) => api<LabJob>(`/lab/training/${id}/stop`, { method: "POST" }),
-  resume: (id: string) => api<LabJob>(`/lab/training/${id}/resume`, { method: "POST" }),
-  replays: (q: Record<string, string>) =>
-    api<{ id: string; seats: GameSummary["seats"]; result: import("./protocol").HandResult; created_at: string }[]>(
-      `/lab/replays?${new URLSearchParams(q).toString()}`),
 };
 
 export interface UserInfo {

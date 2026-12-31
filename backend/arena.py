@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Arena: rated matches between submitted agents (SPEC 07.1, 07.2, 07.4).
 
 Submitted agents always run in the sandbox (separate process, 5 s per decision).
@@ -15,10 +16,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from maijong_sdk.types import GameInfo, observe
-from maijong_sdk.validation import AgentFailure, RemoteAgent
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from tw16_sdk.types import GameInfo, observe
+from tw16_sdk.validation import AgentFailure, RemoteAgent
 
 from ai.elo import update_elo
 from ai.simulate import make_agent
@@ -27,7 +28,7 @@ from engine.actions import Action, ActionType
 from engine.game import GameState, Phase, acting_players, apply_action, get_legal_actions
 from engine.match import finish_hand, new_match, ranks, start_hand
 
-log = logging.getLogger("maijong.arena")
+log = logging.getLogger("tw16.arena")
 
 HOUSE_AGENTS = {"官方 Bot 普通": "lv3", "官方 Bot 入門": "lv2", "官方 Bot 高手": "rule"}
 MAX_VIOLATIONS = 3
@@ -64,7 +65,7 @@ def verify_model_hash(agent: Agent) -> bool:
 
 def playable(agent: Agent) -> bool:
     """House agents always; a submission only while its files are still on disk (they live
-    under MAIJONG_DATA_DIR, which a container must keep on a volume)."""
+    under TW16_DATA_DIR, which a container must keep on a volume)."""
     if house_spec(agent):
         return True
     return bool(agent.submission_path) and (Path(str(agent.submission_path)) / "agent.py").exists()

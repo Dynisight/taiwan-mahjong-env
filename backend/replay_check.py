@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Replay verification (SPEC 11): every finished hand is re-run from its stored seed and
 action log, and must reproduce the saved events and result.
 
@@ -17,7 +18,7 @@ from backend.models import Game
 from backend.persistence import read_replay
 from backend.replay import ReplayError, verify_records
 
-log = logging.getLogger("maijong.replay_check")
+log = logging.getLogger("tw16.replay_check")
 
 
 def verify_game(db: Session, game: Game) -> bool:

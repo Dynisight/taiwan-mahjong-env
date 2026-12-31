@@ -1,8 +1,9 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """The smallest possible agent: pick any legal action."""
 
 import random
 
-from maijong_sdk import Action, BaseAgent, Observation
+from tw16_sdk import Action, BaseAgent, Observation
 
 
 class MyRandomAgent(BaseAgent):

@@ -1,14 +1,15 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: maijong
-      POSTGRES_PASSWORD: maijong
-      POSTGRES_DB: maijong
+      POSTGRES_USER: tw16
+      POSTGRES_PASSWORD: tw16
+      POSTGRES_DB: tw16
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U maijong"]
+      test: ["CMD-SHELL", "pg_isready -U tw16"]
       interval: 5s
       retries: 10
 
@@ -30,18 +31,18 @@ services:
       context: .
       dockerfile: Dockerfile.backend
     environment:
-      DATABASE_URL: postgresql+psycopg://maijong:maijong@postgres:5432/maijong
+      DATABASE_URL: postgresql+psycopg://tw16:tw16@postgres:5432/tw16
       REDIS_URL: redis://redis:6379/0
       SECRET_KEY: ${SECRET_KEY:-change-me-to-a-long-random-string-0123456789}
       CORS_ORIGINS: http://localhost:3000
       REPLAY_DIR: /data/replays
       # uploaded agents and other app files; must outlive the container
-      MAIJONG_DATA_DIR: /data/app
+      TW16_DATA_DIR: /data/app
       S3_ENDPOINT: http://s3:8333
       S3_PUBLIC_ENDPOINT: http://localhost:8333
-      S3_BUCKET: maijong-replays
-      S3_ACCESS_KEY: maijong
-      S3_SECRET_KEY: maijong-secret
+      S3_BUCKET: tw16-replays
+      S3_ACCESS_KEY: tw16
+      S3_SECRET_KEY: tw16-secret
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       ARENA_INTERVAL: ${ARENA_INTERVAL:-0}
     ports: ["8000:8000"]
@@ -69,7 +70,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.sandbox
-    image: maijong-sandbox
+    image: tw16-sandbox
     profiles: ["tools"]
 
 volumes:

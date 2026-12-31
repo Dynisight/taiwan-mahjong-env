@@ -1,8 +1,8 @@
 {
   "identities": [
     {
-      "name": "maijong",
-      "credentials": [{ "accessKey": "maijong", "secretKey": "maijong-secret" }],
+      "name": "tw16",
+      "credentials": [{ "accessKey": "tw16", "secretKey": "tw16-secret" }],
       "actions": ["Admin", "Read", "Write", "List", "Tagging"]
     }
   ]

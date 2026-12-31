@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Replay storage: local folder by default, S3-compatible store with presigned URLs (SPEC P6-2)."""
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ def test_local_storage_round_trip(tmp_path):
 def test_replays_in_s3_with_presigned_urls(client, monkeypatch):
     import boto3
 
-    s3 = S3Storage(boto3.client("s3", region_name="us-east-1"), "maijong-test")
+    s3 = S3Storage(boto3.client("s3", region_name="us-east-1"), "tw16-test")
     import backend.persistence as persistence
     import backend.routers.games as games
 
@@ -42,12 +43,12 @@ def test_replays_in_s3_with_presigned_urls(client, monkeypatch):
         client.post(f"/api/v1/rooms/{room['room_id']}/start")
         play_until_game_end(ws, j["seat"], [])
 
-    keys = [o["Key"] for o in s3.s3.list_objects_v2(Bucket="maijong-test")["Contents"]]
+    keys = [o["Key"] for o in s3.s3.list_objects_v2(Bucket="tw16-test")["Contents"]]
     assert keys and all(k.startswith("replays/") for k in keys)
     game_id = keys[0].removeprefix("replays/").removesuffix(".jsonl.gz")
 
     url = client.get(f"/api/v1/games/{game_id}/replay").json()["url"]
-    assert "maijong-test" in url and "Signature" in url
+    assert "tw16-test" in url and "Signature" in url
     frames = client.get(f"/api/v1/games/{game_id}/frames")
     assert frames.status_code == 200 and frames.json()["frames"]
     raw = client.get(f"/api/v1/games/{game_id}/replay/download")
@@ -64,7 +65,7 @@ def test_download_links_use_the_public_endpoint(monkeypatch):
 
     monkeypatch.setenv("S3_ENDPOINT", "http://s3:8333")
     monkeypatch.setenv("S3_PUBLIC_ENDPOINT", "http://localhost:8333")
-    monkeypatch.setenv("S3_BUCKET", "maijong-test")
+    monkeypatch.setenv("S3_BUCKET", "tw16-test")
     monkeypatch.setenv("S3_ACCESS_KEY", "k")
     monkeypatch.setenv("S3_SECRET_KEY", "s")
     get_settings.cache_clear()
@@ -74,7 +75,7 @@ def test_download_links_use_the_public_endpoint(monkeypatch):
         st = storage.get_storage()
         assert isinstance(st, S3Storage)
         assert st.s3.meta.endpoint_url == "http://s3:8333"
-        assert st.presigned_url("g1").startswith("http://localhost:8333/maijong-test/replays/g1")
+        assert st.presigned_url("g1").startswith("http://localhost:8333/tw16-test/replays/g1")
     finally:
         get_settings.cache_clear()
         storage.get_storage.cache_clear()

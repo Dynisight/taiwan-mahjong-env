@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Batch self-play simulation with per-seat statistics.
 
 Agent specs: "random", "rule" (T=0), "rule:1.5", "lv1".."lv5", and any extra specs
@@ -31,17 +32,6 @@ def register_agent(prefix: str, factory: AgentFactory) -> None:
     _REGISTRY[prefix] = factory
 
 
-def tuned_params(path: str | None) -> Any:
-    """RuleParams saved by ai.training.tune (checkpoints/rule_tuned.json by default)."""
-    import json
-    from pathlib import Path
-
-    from ai.agents.rule_agent import RuleParams
-
-    data = json.loads(Path(path or "checkpoints/rule_tuned.json").read_text())
-    return RuleParams(**data["params"])
-
-
 def make_agent(spec: str, seed: int) -> Agent:
     name, _, arg = spec.partition(":")
     if name == "random":
@@ -63,52 +53,10 @@ def make_agent(spec: str, seed: int) -> Agent:
                 except ValueError:
                     opts[k] = v
         return RuleAgent(0.0, seed, **opts)  # type: ignore[arg-type]
-    if name == "tuned":  # tuned[:path], rule agent with parameters from ai.training.tune
-        return RuleAgent(0.0, seed, params=tuned_params(arg or None))
-    if name == "eff":  # eff[:samples[,tuned]] — rule agent with own-draw look-ahead
-        from ai.agents.efficiency_agent import EfficiencyAgent
-
-        parts = arg.split(",") if arg else []
-        samples = int(parts[0]) if parts and parts[0] else 48
-        params = tuned_params(None) if "tuned" in parts[1:] else None
-        return EfficiencyAgent(0.0, seed, samples=samples, params=params)
-    if name == "search":  # search[:samples[,tuned]], PIMC over the (tuned) rule agent
-        from ai.agents.search_agent import SearchAgent
-
-        parts = arg.split(",") if arg else []
-        samples = int(parts[0]) if parts and parts[0] else 32
-        params = tuned_params(None) if "tuned" in parts[1:] else None
-        if "lv5" in parts[1:]:
-            from ai.agents import LEVEL5_PARAMS
-
-            params = LEVEL5_PARAMS
-        return SearchAgent(samples=samples, seed=seed, params=params,
-                           defense="defense" in parts[1:])
-    if name == "bis":  # bis:world=oracle|uniform|belief,samples=16,k=3,z=1.5
-        from ai.agents.bis_agent import bis_agent
-
-        return bis_agent(arg, seed)
-    if name == "vote" and arg:  # vote:lv5+rule+bc_v3, majority of several agents
-        from ai.agents.vote_agent import vote_agent
-
-        return vote_agent(arg, seed)
-    if name == "rollq" and arg:  # rollq:checkpoint[,margin], Lv5 with a learned discard
-        from ai.rollout_q import RolloutQAgent
-
-        path, _, margin = arg.partition(",")
-        return RolloutQAgent(path, float(margin) if margin else 3.0, seed)
     if name.startswith("lv") and name[2:].isdigit():
         return create_agent(int(name[2:]), seed)
     if name in _REGISTRY:
         return _REGISTRY[name](arg, seed)
-    if name in ("ppo", "dqn", "bc") and arg:  # neural checkpoints (needs the ai extra)
-        from ai.agents.neural_agent import agent_from_checkpoint
-
-        return agent_from_checkpoint(arg, 0.1, seed)
-    if name == "sb3" and arg:  # Stable-Baselines3 MaskablePPO zip
-        from ai.agents.sb3_agent import Sb3Agent
-
-        return Sb3Agent(arg, 0.1, seed)
     raise ValueError(f"unknown agent spec {spec!r}")
 
 

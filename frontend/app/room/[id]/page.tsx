@@ -1,3 +1,4 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 "use client";
 
 import dynamic from "next/dynamic";
@@ -169,7 +170,7 @@ function RoomView({ id }: { id: string }) {
         <Link href="/" className="mt-4 text-gold underline">{t("回大廳")}</Link>
       </div>
       <header className="relative z-30 flex items-center gap-3 border-b border-white/10 bg-black/25 px-3 py-2 text-sm whitespace-nowrap backdrop-blur short:py-0.5 sm:gap-4 sm:px-4">
-        <Link href="/" className="font-display text-xl font-black text-gold">{t("麥醬")}</Link>
+        <Link href="/" className="font-display text-xl font-black text-gold">TW16</Link>
         <span className="text-mist"><span className="hidden sm:inline">{t("房間")} </span><span className="tabular text-ivory">{room.code}</span></span>
         {view && (
           <span className="text-mist">

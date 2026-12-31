@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 # OS
 .DS_Store
 
@@ -10,6 +11,7 @@
 docs/
 *.md
 !/README.md
+!/MODIFICATIONS.md
 
 # Python
 __pycache__/

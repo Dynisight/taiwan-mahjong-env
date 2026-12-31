@@ -1,3 +1,4 @@
+# Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 """Opt-in WebSocket message batching (SPEC P11-7).
 
 A client connecting with ?batch=1 gets every message produced while the room handles one
@@ -12,7 +13,7 @@ import asyncio
 import logging
 from typing import Any, Protocol
 
-log = logging.getLogger("maijong.ws")
+log = logging.getLogger("tw16.ws")
 
 
 class _Sender(Protocol):
