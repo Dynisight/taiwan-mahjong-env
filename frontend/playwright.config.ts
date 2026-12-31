@@ -1,7 +1,11 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { defineConfig } from "@playwright/test";
 
-const API_PORT = 8010;
-const WEB_PORT = 3110;
+// set E2E_API_PORT or E2E_WEB_PORT when something else on this machine holds the default
+const API_PORT = Number(process.env.E2E_API_PORT || 8010);
+const WEB_PORT = Number(process.env.E2E_WEB_PORT || 3110);
+// the specs call the API directly; the test workers inherit this
+process.env.E2E_API = `http://localhost:${API_PORT}`;
 
 export default defineConfig({
   testDir: "../tests/e2e",

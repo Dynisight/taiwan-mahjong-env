@@ -1,6 +1,7 @@
+// Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { expect, test } from "@playwright/test";
 
-const API = `${process.env.E2E_API ?? "http://localhost:8010"}/api/v1`;
+const API = `${process.env.E2E_API}/api/v1`;
 
 test("a link to a table that is playing lets people watch without a seat", async ({ page, browser }) => {
   const res = await page.request.post(`${API}/rooms`, { data: { type: "PRIVATE", config: {

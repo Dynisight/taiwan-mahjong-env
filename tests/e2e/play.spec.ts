@@ -138,7 +138,7 @@ test("every page reads in English once switched", async ({ page }) => {
   }
 });
 
-const API = "http://localhost:8010/api/v1";
+const API = `${process.env.E2E_API}/api/v1`;
 
 test("missing pages say what is missing and lead back", async ({ page }) => {
   const annotationCalls: string[] = [];

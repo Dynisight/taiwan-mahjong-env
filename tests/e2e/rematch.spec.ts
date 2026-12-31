@@ -1,7 +1,7 @@
 // Modified 2026 by TW16 Mahjong Env contributors (see MODIFICATIONS.md).
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
-const API = `${process.env.E2E_API ?? "http://localhost:8010"}/api/v1`;
+const API = `${process.env.E2E_API}/api/v1`;
 
 /** People and AIs at a table that plays without pauses; good AIs win hands, so the match ends. */
 async function table(page: Page, browser: Browser, humans: 1 | 2 = 2) {

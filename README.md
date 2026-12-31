@@ -49,6 +49,12 @@ class MyAgent(BaseAgent):
 uv run python -m tw16_sdk.evaluate --agent my_agent.py:MyAgent --opponent greedy --games 200
 ```
 
+上面的 `my_agent.py` 是你自己建立的檔案。想直接試跑，可以用內建範例：
+
+```bash
+uv run python -m tw16_sdk.evaluate --agent sdk/examples/greedy_agent.py:MyGreedyAgent --opponent greedy --games 200
+```
+
 範例在 `sdk/examples/`。引擎以 `apply_action(state, player, action)` 回傳新狀態，固定種子加動作序列即可重播牌局。
 
 ## 測試
@@ -58,6 +64,20 @@ uv run pytest
 uv run ruff check .
 uv run mypy
 (cd frontend && pnpm lint && pnpm typecheck && pnpm e2e)
+```
+
+第一次跑 `pnpm e2e` 前，要先下載 Playwright 用的瀏覽器：
+
+```bash
+(cd frontend && pnpm exec playwright install chromium)
+```
+
+Linux 若缺少系統函式庫，改用 `pnpm exec playwright install --with-deps chromium`（需要 sudo）。
+
+`pnpm e2e` 預設使用 port 8010（API）與 3110（網頁）。若已被占用，可以改用其他 port：
+
+```bash
+(cd frontend && E2E_API_PORT=8017 E2E_WEB_PORT=3117 pnpm e2e)
 ```
 
 ## 授權
